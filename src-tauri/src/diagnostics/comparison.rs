@@ -412,7 +412,7 @@ mod tests {
 
     #[test]
     fn explains_existing_directory_and_out_of_scope_ws_results() {
-        let temp_dir = std::env::temp_dir().join(format!("findproof_cmp_{}", uuid::Uuid::new_v4()));
+        let temp_dir = std::env::temp_dir().join(format!("kebabase_cmp_{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&temp_dir).unwrap();
         let dreamshot = temp_dir.join("DreamShot");
         std::fs::create_dir_all(&dreamshot).unwrap();

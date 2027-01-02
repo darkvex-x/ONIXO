@@ -372,7 +372,7 @@ mod tests {
     use std::fs::File;
 
     fn make_temp_dir(name: &str) -> PathBuf {
-        let base = std::env::temp_dir().join(format!("findproof_test_{}_{}", name, Uuid::new_v4()));
+        let base = std::env::temp_dir().join(format!("kebabase_test_{}_{}", name, Uuid::new_v4()));
         fs::create_dir_all(&base).expect("create temp dir");
         base
     }
@@ -431,7 +431,7 @@ mod tests {
 
     #[test]
     fn reports_missing_root_as_inaccessible() {
-        let missing = std::env::temp_dir().join(format!("findproof_missing_{}", Uuid::new_v4()));
+        let missing = std::env::temp_dir().join(format!("kebabase_missing_{}", Uuid::new_v4()));
         let cancel = AtomicBool::new(false);
         let result = run_folder_audit(
             &[missing.to_string_lossy().to_string()],

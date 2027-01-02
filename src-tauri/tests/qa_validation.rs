@@ -1,8 +1,8 @@
-use findproof_lib::diagnostics::audit::run_folder_audit;
-use findproof_lib::diagnostics::comparison::run_search_comparison;
-use findproof_lib::diagnostics::report::{build_report, export_report_to_path};
-use findproof_lib::diagnostics::windows_search::{evaluate_folder_coverage, inspect_windows_search};
-use findproof_lib::models::{
+use kebabase_lib::diagnostics::audit::run_folder_audit;
+use kebabase_lib::diagnostics::comparison::run_search_comparison;
+use kebabase_lib::diagnostics::report::{build_report, export_report_to_path};
+use kebabase_lib::diagnostics::windows_search::{evaluate_folder_coverage, inspect_windows_search};
+use kebabase_lib::models::{
     AuditStatus, CoverageState, InaccessibleReason, ServiceState, VerificationLevel,
 };
 use std::fs::{self, File};
@@ -11,7 +11,7 @@ use std::sync::atomic::AtomicBool;
 use uuid::Uuid;
 
 fn make_qa_dir(name: &str) -> PathBuf {
-    let p = std::env::temp_dir().join(format!("findproof_qa_{}_{}", name, Uuid::new_v4()));
+    let p = std::env::temp_dir().join(format!("kebabase_qa_{}_{}", name, Uuid::new_v4()));
     fs::create_dir_all(&p).expect("create QA temp dir");
     p
 }
@@ -141,7 +141,7 @@ fn qa_real_folder_audits_and_report_export() {
     assert!(cmp_underscore.windows_search_available);
     assert!(!cmp_underscore.in_both.is_empty());
 
-    let cmp_missing = run_search_comparison(&sm_roots, "zzz_findproof_nonexistent_qa", Some(&ws), &cancel);
+    let cmp_missing = run_search_comparison(&sm_roots, "zzz_kebabase_nonexistent_qa", Some(&ws), &cancel);
     assert!(cmp_missing.windows_search_available);
     assert_eq!(cmp_missing.filesystem_matches.len(), 0);
     assert_eq!(cmp_missing.windows_search_matches.len(), 0);

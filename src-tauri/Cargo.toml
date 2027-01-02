@@ -1,11 +1,11 @@
 [package]
-name = "findproof"
+name = "kebabase"
 version = "0.2.0"
 description = "Windows Search Diagnostic Application"
 edition = "2021"
 
 [lib]
-name = "findproof_lib"
+name = "kebabase_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -108,7 +108,7 @@ Instead of blindly clicking **"Rebuild Index"** and waiting hours, KebaBase lets
 3. Run the installer and launch the app — **no Python, Node, or extra runtimes needed** (uses the built-in Windows WebView2 Runtime).
 4. Choose your folders, click **Run Folder Audit**, and see what Windows Search is actually doing.
 
-> **Latest release:** **`KebaBase v0.2.0`** (`KebaBase_0.2.0_x64-setup.exe`). The earlier [`v0.1.0`](https://github.com/darkvex-x/KebaBase/releases/tag/v0.1.0) release (`FindProof_0.1.0_x64-setup.exe`) is preserved for history under the project's original name.
+> **Latest release:** **`KebaBase v0.2.0`** (`KebaBase_0.2.0_x64-setup.exe`).
 
 ### System Requirements
 
