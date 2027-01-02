@@ -1,155 +1,267 @@
-# FindProof
+<p align="center">
+  <img src="docs/assets/kebabase-hero.svg" alt="KEBABASE — See clearly. Verify confidently." width="100%" />
+</p>
 
-**Windows Search Diagnostics for Windows Desktop**
+<h3 align="center">Stop guessing why Windows Search can't find your files.</h3>
 
-> *"Don't just search for files. Understand why your search misses them."*
+<p align="center">
+  <strong>KebaBase</strong> is a lightweight, read-only Windows desktop diagnostic app that compares what’s actually on your disk against what Windows Search exposes — then tells you <em>why</em> they disagree.
+</p>
 
-FindProof is a local-first Windows desktop application that helps users diagnose why files or folders are missing from Windows Search results. It inspects the `WSearch` service, reads available `CrawlScopeManager` indexing scope rules, audits selected folders for accessibility issues, and compares direct filesystem discovery against Windows Search `SystemIndex` results.
+<p align="center">
+  <a href="https://github.com/darkvex-x/ONIXO/releases"><strong>⬇ Download for Windows</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#why-download-kebabase">Why KebaBase</a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#what-you-get">Features</a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#how-it-works">How It Works</a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#privacy--safety">Privacy</a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <a href="#build-from-source">Build from Source</a>
+</p>
 
-FindProof is a **diagnostic tool** — it is **not** a replacement file search engine.
+<table align="center">
+  <tr>
+    <td align="center"><strong>100% Local-First</strong><br /><sub>Zero telemetry or uploads</sub></td>
+    <td align="center"><strong>Read-Only by Design</strong><br /><sub>Never modifies system settings</sub></td>
+    <td align="center"><strong>No Admin Needed</strong><br /><sub>Standard user folder audits</sub></td>
+    <td align="center"><strong>Native Windows App</strong><br /><sub>Rust + Tauri 2 (no Python)</sub></td>
+  </tr>
+</table>
 
----
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
-## Problem Statement
+## Why Download KebaBase?
 
-When a file exists on disk but does not appear in Windows Search, users are often left guessing why. Common causes include:
+You know the file is right there on your drive. You type its exact name into Windows Search — and nothing comes back.
 
-- The `WSearch` indexing service is stopped, paused, or disabled.
-- The folder falls outside configured Windows Search include rules or matches an exclude rule.
-- Access permissions block enumeration of a directory or subfolder.
-- Symlinks, junctions, or reparse points prevent traversal.
-- Files were recently moved, renamed, deleted, or have not yet been crawled by the indexer.
-- Differences in search query semantics or stale index entries cause mismatched results.
+Instead of blindly clicking **"Rebuild Index"** and waiting hours, KebaBase lets you **pinpoint the actual reason in seconds**:
 
-FindProof gathers observable evidence for each of these factors locally without modifying Windows settings.
+- **Is the folder even covered?** Inspects real Windows `CrawlScopeManager` include and exclude rules (including Windows 11 volume-GUID-prefixed URLs).
+- **Is Windows Search running properly?** Reads the live `WSearch` service state and startup configuration directly via the Win32 Service Control Manager.
+- **Are permissions blocking discovery?** Safely enumerates folders and flags exact OS permission or missing-path errors.
+- **Is it a real mismatch?** Compares direct filesystem results side-by-side against `SystemIndex` so you can see exactly what is **Only on Disk**, **In Both**, or **Only in Windows Search**.
 
----
+<p align="center">
+  <img src="docs/assets/kebabase-problem-vs-solution.svg" alt="Without diagnostics vs with KEBABASE" width="100%" />
+</p>
 
-## Features
+> **What KebaBase is NOT:** It is not a replacement file search engine and it will never promise a magic "fix everything" button. It is a **truthful, read-only diagnostic instrument** built to show you what Windows can actually prove.
 
-- **Dashboard:** Displays an honest empty state before diagnostics run. After checks or audits complete, displays live `WSearch` service status, audit status, folders inspected, files discovered, confirmed inaccessible locations, actionable findings, and recent session activity.
-- **Folder Audit:** Select single or multiple folders using the native Windows folder dialog. Runs safe, non-destructive enumeration on a background thread with live progress events, cancellation support, reparse-point loop protection, permission/OS error tracking (capped at 500 displayed entries), and inferred scope-rule coverage.
-- **Windows Search Service Diagnostics:** Queries the live `WSearch` service state and startup type via the Win32 Service Control Manager (`OpenSCManagerW`, `OpenServiceW`, `QueryServiceStatusEx`, `QueryServiceConfigW`).
-- **CrawlScopeManager Scope-Rule Inspection:** Reads available `file://` include/exclude rules from `HKLM\SOFTWARE\Microsoft\Windows Search\CrawlScopeManager\Windows\SystemIndex\WorkingSetRules`, decodes Windows 11 volume-GUID-prefixed URLs (including `*` wildcard segment rules), and evaluates coverage with depth-aware precedence.
-- **Search Investigation:** Compares direct filesystem name matching (files and folders, case-insensitive) against Windows Search `SystemIndex` results via `Search.CollatorDSO` when available. Displays separate summary counts for Direct Filesystem, Windows Search, Only in Filesystem, In Both, and Only in Windows Search, auto-selects the first non-empty diff tab, and lets users add, individually remove, or clear scoped folders.
-- **Diagnostic Recommendations:** Generates understandable, non-destructive guidance derived strictly from confirmed or inferred findings. Never alters Windows configuration automatically.
-- **JSON Report Export:** Exports structured local JSON diagnostic reports containing audit metadata, inspected locations, Windows Search diagnostics, optional comparison results, recommendations, and limitations. Clearly labels independent timestamps (`audit.completed_at`, `windows_search.checked_at`, `comparison.investigated_at`) as separate operations.
-- **Personal Profile Path Redaction:** Optional export setting replaces the current account's `USERPROFILE` prefix (including backslash, slash, `%20`-encoded space, and volume-GUID-prefixed `raw_url` forms) with `%USERPROFILE%` for shareable or sample reports.
-- **Evidence Classifications:** Findings are explicitly labeled as:
-  - **Verified** — directly observed via Win32 APIs, registry reads, or filesystem metadata.
-  - **Inferred** — reasoned from configuration rules or indirect comparison (not proof of indexing failure or completion).
-  - **Unavailable** — could not be checked due to permissions, platform, or API availability.
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
----
+## What You Get
 
-## Technical Architecture
+<p align="center">
+  <img src="docs/assets/kebabase-capabilities.svg" alt="KEBABASE three-pillar capabilities: Audit, Diagnose, Verify" width="100%" />
+</p>
 
-| Layer | Technology |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>01 · Instant Health Dashboard</h3>
+      <p>Zero fake stats. Starts with an honest empty state and updates live with your <code>WSearch</code> status, audited folder/file counts, confirmed inaccessible locations, actionable findings, and session timeline.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>02 · Safe Folder Auditing</h3>
+      <p>Pick one or multiple folders using the native Windows dialog. Scans off the UI thread with live progress, instant cancellation, reparse-point loop protection, exact OS error codes (up to 500 entries), and inferred scope coverage.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>03 · Windows Search Diagnostics</h3>
+      <p>Reads live <code>WSearch</code> service state and start type via Win32 SCM, inspects readable <code>WorkingSetRules</code> in the registry, decodes volume-GUID paths, and applies depth-aware wildcard precedence.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>04 · Side-by-Side Investigation</h3>
+      <p>Run a name query directly against the filesystem (files &amp; folders, case-insensitive) and compare it against Windows Search <code>SystemIndex</code> via <code>Search.CollatorDSO</code>. Easily filter <strong>Only in Filesystem</strong>, <strong>In Both</strong>, and <strong>Only in Windows Search</strong>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>05 · Actionable Recommendations</h3>
+      <p>Translates confirmed findings into plain-English next steps tied to their evidence level. KebaBase never alters your registry, permissions, or Windows Search settings behind your back.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>06 · Shareable Redacted Reports</h3>
+      <p>Export clean JSON snapshots with separate operation timestamps (<code>audit.completed_at</code>, <code>windows_search.checked_at</code>, <code>comparison.investigated_at</code>) and one-click <code>%USERPROFILE%</code> redaction covering <code>\</code>, <code>/</code>, <code>%20</code>, and volume-GUID URLs.</p>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
+
+## Download & Install (Windows x64)
+
+### Option 1 — Download the Installer
+
+1. Open the [**GitHub Releases page**](https://github.com/darkvex-x/ONIXO/releases).
+2. Download the Windows x64 setup executable.
+3. Run the installer and launch the app — **no Python, Node, or extra runtimes needed** (uses the built-in Windows WebView2 Runtime).
+4. Choose your folders, click **Run Folder Audit**, and see what Windows Search is actually doing.
+
+> **Latest release:** **`KebaBase v0.2.0`** (`KebaBase_0.2.0_x64-setup.exe`). The earlier [`v0.1.0`](https://github.com/darkvex-x/ONIXO/releases/tag/v0.1.0) release (`FindProof_0.1.0_x64-setup.exe`) is preserved for history under the project's original name.
+
+### System Requirements
+
+| Requirement | Details |
 |---|---|
-| Desktop shell | Tauri 2 |
-| Frontend | React 19, TypeScript, Vite, Lucide icons |
-| Backend engine | Rust |
-| Windows APIs | `windows-sys` (Service Control Manager & Registry) |
-| Index comparison | Windows Search OLE DB provider (`Search.CollatorDSO`) via hidden built-in PowerShell `System.Data.OleDb` |
-| Native dialogs | `@tauri-apps/plugin-dialog` |
+| **OS** | Windows 11 (primary target) or Windows 10 (x64) |
+| **Runtime** | Microsoft Edge WebView2 Runtime (preinstalled on Windows 11) |
+| **Privileges** | Standard user account (administrator access **not** required for ordinary audits) |
+| **Internet** | Not required — works completely offline |
 
-### Project Structure
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
-- `src/` — React 19 UI
-  - `src/App.tsx` — Application shell, navigation state, and command coordination
-  - `src/lib/brand.ts` — Centralized product name and version constant
-  - `src/lib/api.ts` — Typed Tauri command and event wrappers
-  - `src/lib/format.ts` — Display formatters and status labels
-  - `src/types/diagnostics.ts` — TypeScript interfaces mirroring Rust serde models
-  - `src/components/Badges.tsx` — Verification, audit, service, coverage, and severity badges
-  - `src/pages/` — `DashboardPage`, `FolderAuditPage`, `WindowsSearchPage`, `InvestigationPage`, `RecommendationsPage`, `ReportsPage`
-- `src-tauri/src/` — Rust diagnostic engine
-  - `commands.rs` — Async non-blocking Tauri command handlers and in-memory session state
-  - `models.rs` — Structured serde data models
-  - `diagnostics/audit.rs` — Safe filesystem enumeration, progress events, cancellation, and query scanning
-  - `diagnostics/windows_search.rs` — `WSearch` SCM inspection, `CrawlScopeManager` registry reader, URL decoding, and coverage evaluation
-  - `diagnostics/comparison.rs` — Direct filesystem vs `SystemIndex` comparison and disk-state verification
-  - `diagnostics/recommendations.rs` — Evidence-backed, non-destructive recommendations
-  - `diagnostics/report.rs` — JSON report builder, path redaction, and safe file writer
-- `src-tauri/tests/qa_validation.rs` — Live Windows integration tests
+## How It Works
 
----
+<p align="center">
+  <img src="docs/assets/kebabase-how-it-works.svg" alt="Direct filesystem discovery versus Windows Search SystemIndex comparison flow" width="100%" />
+</p>
+
+Every finding inside KebaBase is strictly labeled so you always know how strong the evidence is:
+
+| Label | What It Means |
+|---|---|
+| **Verified** | Directly observed from Win32 SCM, readable registry keys, or filesystem metadata (`symlink_metadata`). |
+| **Inferred** | Derived from scope rules or comparison results — never overstated as proof that an entire folder is indexed or broken. |
+| **Unavailable** | Could not be inspected due to permissions, system policy, or API availability. |
+
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
 ## Privacy & Safety
 
-Verified properties based on the current implementation:
+Your filenames and paths never leave your computer.
 
-- **Local-first operation:** All diagnostics execute locally on the machine. The app contains no telemetry, analytics, cloud accounts, or external upload logic.
-- **Strict Content Security Policy & capabilities:** `tauri.conf.json` restricts CSP to `default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:`. `src-tauri/capabilities/default.json` grants only `core:default`, `dialog:allow-open`, and `dialog:allow-save`.
-- **Read-only diagnostics:** Folder audits, service queries, registry reads, and `SystemIndex` queries do not modify, move, or delete user files, permissions, or Windows Search settings.
-- **No admin required for normal audits:** Standard user permissions are used; inaccessible locations are reported rather than bypassed.
-- **Redaction scope caveat:** Profile-path redaction replaces only the current account's `USERPROFILE` prefix (case-insensitively, including slash, `%20`, and volume-GUID `raw_url` forms). It is **not** a universal anonymization system — paths for other user accounts, non-profile drives, or bare usernames embedded inside filenames are not automatically removed. Always review a JSON report before sharing it publicly.
+- **Zero network activity:** No telemetry, analytics, accounts, cloud sync, or crash uploads.
+- **Strictly read-only:** Never modifies, moves, or deletes user files, ACLs, or Windows Search settings.
+- **Locked-down Tauri shell:** Enforces `default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:` with only `core:default`, `dialog:allow-open`, and `dialog:allow-save` capabilities.
+- **Honest redaction warning:** Optional export redaction replaces only the current account’s `USERPROFILE` prefix. It is **not** a universal anonymization tool — paths for other users, secondary drives, or usernames inside filenames may still remain. Review any exported JSON before sharing it publicly.
 
----
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
-## Installation (Windows)
+## Product Screenshots
 
-A Windows x64 NSIS installer (`FindProof_0.1.0_x64-setup.exe`) will be published as a GitHub Release asset for version `0.1.0`.
+No fabricated mockups are committed as screenshots. Real PNG captures from the running Windows app follow the framing guide in [`docs/screenshots/README.md`](docs/screenshots/README.md):
 
-1. Download `FindProof_0.1.0_x64-setup.exe` from the release assets.
-2. Run the installer and follow the setup prompts.
-3. Launch **FindProof** from the Start Menu or desktop shortcut.
+| Screen | Capture Path | Status |
+|---|---|---|
+| `01` Dashboard | `docs/screenshots/dashboard.png` | Pending capture |
+| `02` Folder Audit | `docs/screenshots/folder-audit.png` | Pending capture |
+| `03` Windows Search | `docs/screenshots/windows-search.png` | Pending capture |
+| `04` Investigation | `docs/screenshots/investigation.png` | Pending capture |
+| `05` Recommendations | `docs/screenshots/recommendations.png` | Pending capture |
+| `06` Reports | `docs/screenshots/reports.png` | Pending capture |
 
-Prerequisites: Windows 10 or Windows 11 (Windows 11 is the primary target) and Microsoft Edge WebView2 Runtime (preinstalled on Windows 11).
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
----
+## Architecture
 
-## Development
+<p align="center">
+  <img src="docs/assets/kebabase-architecture.svg" alt="KEBABASE technical architecture diagram" width="100%" />
+</p>
 
-### Prerequisites
+- **Rust Diagnostic Engine (`src-tauri/src/diagnostics/`):**
+  - `audit.rs` — safe filesystem enumeration, throttled progress events, cancellation (`AtomicBool`), and case-insensitive file/folder matching
+  - `windows_search.rs` — Win32 `WSearch` SCM queries (`OpenSCManagerW`, `OpenServiceW`, `QueryServiceStatusEx`, `QueryServiceConfigW`), `CrawlScopeManager` registry reader, volume-GUID URL decoding, and segment-depth wildcard matching
+  - `comparison.rs` — normalized set diffing, `Search.CollatorDSO` OLE DB helper, scope-boundary validation, and on-disk state verification
+  - `recommendations.rs` — evidence-backed, non-destructive guidance
+  - `report.rs` — JSON snapshot builder, `redact_report_paths()`, and safe local export writer
+- **Tauri 2 IPC Shell (`src-tauri/src/commands.rs`):** Typed async commands keeping all filesystem and Windows API calls off the UI thread.
+- **React 19 Frontend (`src/`):** TypeScript, Vite, Phosphor Icons (`@phosphor-icons/react`), and locally bundled `Space Grotesk`, `Plus Jakarta Sans`, and `JetBrains Mono` fonts (`@fontsource`) — zero external CDN calls.
 
-- Windows 10/11 (primary target: Windows 11)
-- Node.js 20+ and npm
-- Rust (`x86_64-pc-windows-msvc`) with Cargo
-- Microsoft Edge WebView2 Runtime
+<p align="center">
+  <img src="docs/assets/kebabase-divider.svg" alt="" width="100%" />
+</p>
 
-### Commands (PowerShell)
+## Build from Source
+
+Prerequisites: Windows 10 or Windows 11 (x64), [Node.js 20+](https://nodejs.org/), [Rust (`x86_64-pc-windows-msvc`)](https://rustup.rs/), and Microsoft Edge WebView2 Runtime.
 
 ```powershell
+git clone https://github.com/darkvex-x/ONIXO.git
+cd ONIXO
+
+# Install dependencies and verify the frontend
 npm install
 npm test
 npm run build
 
+# Run Rust unit tests & live Windows 11 QA suite
 Set-Location .\src-tauri
 cargo test --lib
 cargo test --test qa_validation -- --nocapture
 
+# Launch in dev mode or build the Windows NSIS installer
 Set-Location ..
 npm run tauri dev
 npm run tauri build
 ```
 
----
+## Verification & Test Results
 
-## Verification Status
+Last verified locally on Windows 11:
 
-Automated checks verified on Windows 11:
+| Suite | Command | Result |
+|---|---|---|
+| Frontend unit tests | `npm test` (`vitest run`) | **1/1 file passed · 2/2 tests passed** |
+| TypeScript & Vite build | `npm run build` (`tsc --noEmit && vite build`) | **0 errors · 4,603 modules** |
+| Rust unit tests | `cargo test --lib` | **19 passed · 0 failed** |
+| Live Windows 11 QA | `cargo test --test qa_validation -- --nocapture` | **2 passed · 0 failed** |
 
-- **Frontend unit tests (`npm test`):** `vitest run` — 1 file passed, 2 tests passed.
-- **TypeScript & Vite production build (`npm run build`):** `tsc --noEmit && vite build` — 0 errors.
-- **Rust unit tests (`cargo test --lib`):** 19 passed, 0 failed, 0 warnings (covering root normalization, nested audits, cancellation, missing-root errors, file/folder query matching, URL decoding, wildcard rule precedence, deduplication, disk-state explanations, recommendations, and profile-path redaction including `raw_url` with spaces and volume GUIDs).
-- **Live Windows 11 integration tests (`cargo test --test qa_validation -- --nocapture`):** 2 passed, 0 failed (verifying real `WSearch` status, `WorkingSetRules` decoding, `Start Menu` and `Users` coverage, folder audits, JSON report export, and live `Search.CollatorDSO` comparison).
-- **Release build & NSIS installer (`npm run tauri build`):** Builds `findproof.exe` and `FindProof_0.1.0_x64-setup.exe` cleanly with 0 errors and 0 warnings.
-
----
+*(No stars, user counts, performance benchmarks, security certifications, or trademark/domain clearances are claimed.)*
 
 ## Known Limitations
 
-- Matching an include rule in `CrawlScopeManager` does **not** guarantee every subfolder or file is completely indexed.
+- Matching an include rule in `CrawlScopeManager` does **not** guarantee every file or subfolder inside it is indexed.
 - Live Windows Search catalog health (corruption, crawl backlog, or indexer backoff) is not directly exposed without elevated or undocumented APIs.
-- Reading `WorkingSetRules` or querying `Search.CollatorDSO` may be restricted depending on system policy or user permissions; FindProof reports unavailable states honestly instead of fabricating results.
-- `Search.CollatorDSO` queries run via a hidden `powershell.exe` `System.Data.OleDb` helper (200-result cap, 10-second SQL `CommandTimeout`). There is not yet a Rust-side process kill timeout if PowerShell itself hangs during startup.
-- Direct filesystem audits intentionally skip symlinks, junctions, and reparse points to prevent infinite loops and cross-volume traversal.
+- Reading `WorkingSetRules` or querying `Search.CollatorDSO` may be restricted by system policy or permissions; KebaBase reports unavailable states honestly.
+- `Search.CollatorDSO` runs via a hidden `powershell.exe` `System.Data.OleDb` helper (200-result cap, 10-second SQL `CommandTimeout`). A Rust-side hard process kill timeout is planned.
+- Direct filesystem audits skip symlinks, junctions, and reparse points to prevent loops and cross-volume traversal.
 - Displayed inaccessible entries are capped at 500 items per audit (with overflow noted in `errors`).
-- Audit and comparison history is stored in memory for the current session only.
+- Audit and comparison history lives in memory for the current session only.
+
+## Roadmap
+
+- [ ] Direct in-process Rust COM (`ISearchQueryHelper`) query support to reduce reliance on the PowerShell OLE DB helper.
+- [ ] Hard Rust-side timeout for external query execution.
+- [ ] KebaBase-branded installer published to GitHub Releases.
+- [ ] Real application screenshots under `docs/screenshots/`.
+- [ ] GitHub Actions CI workflow running frontend tests, TypeScript checks, Vite build, and Rust unit tests.
+
+## Contributing & Brand Assets
+
+Issues and pull requests are welcome once a project license is chosen. When reporting a Windows Search discrepancy, please include:
+1. Your Windows version/build.
+2. Whether `WSearch` was running.
+3. A **redacted** KebaBase JSON report (with `%USERPROFILE%` redaction enabled and reviewed).
+
+Reusable brand assets and landing-page copy live in [`docs/assets/`](docs/assets/) and [`docs/brand/landing-copy.md`](docs/brand/landing-copy.md).
+
+## License & Status
+
+**Status:** Active Windows-focused release (`0.2.0`) in [`darkvex-x/ONIXO`](https://github.com/darkvex-x/ONIXO). No `LICENSE` file has been added yet pending explicit selection.
 
 ---
 
-## Project Status
-
-**Version `0.1.0`** — early Windows-focused release. Prepared for publication under GitHub account `darkvex-x`. No license file has been added yet pending explicit selection.
+<p align="center">
+  <a href="https://github.com/darkvex-x/ONIXO/releases"><strong>⬇ Download KebaBase for Windows</strong></a>
+  &nbsp;&nbsp;•&nbsp;&nbsp;
+  <strong>See clearly. Verify confidently.</strong>
+</p>

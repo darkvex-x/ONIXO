@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="How KEBABASE compares direct filesystem discovery with Windows Search SystemIndex">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131A2B"/>
+      <stop offset="100%" stop-color="#0D121F"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#43E6DC"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="#080B13" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+
+  <text x="40" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#43E6DC">HOW COMPARISON WORKS</text>
+  <text x="40" y="68" font-family="Space Grotesk, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Direct Filesystem Discovery vs Windows Search SystemIndex</text>
+
+  <!-- Left input 1: Direct Disk -->
+  <rect x="40" y="102" width="290" height="84" rx="12" fill="url(#cardBg)" stroke="rgba(57,135,255,0.45)" stroke-width="1.2"/>
+  <text x="62" y="130" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#7AB3FF">SOURCE A · VERIFIED ON DISK</text>
+  <text x="62" y="154" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Direct Filesystem Scan</text>
+  <text x="62" y="174" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">Matches file &amp; folder names; skips reparse points</text>
+
+  <!-- Left input 2: SystemIndex -->
+  <rect x="40" y="206" width="290" height="84" rx="12" fill="url(#cardBg)" stroke="rgba(167,139,250,0.45)" stroke-width="1.2"/>
+  <text x="62" y="234" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#C4B5FD">SOURCE B · WINDOWS INDEX</text>
+  <text x="62" y="258" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Search.CollatorDSO OLE DB</text>
+  <text x="62" y="278" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">200-result cap · 10s SQL timeout · read-only</text>
+
+  <!-- Connectors to Diff Engine -->
+  <path d="M330 144 C385 144, 385 196, 435 196" fill="none" stroke="#3987FF" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M330 248 C385 248, 385 196, 435 196" fill="none" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Center Diff Engine -->
+  <rect x="442" y="130" width="266" height="132" rx="14" fill="url(#cardBg)" stroke="rgba(67,230,220,0.5)" stroke-width="1.4"/>
+  <text x="466" y="160" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#43E6DC">KEBABASE ENGINE (RUST)</text>
+  <text x="466" y="186" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Normalized Diff &amp;</text>
+  <text x="466" y="208" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Disk-State Verification</text>
+  <text x="466" y="236" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">Case-insensitive dedup, scope</text>
+  <text x="466" y="252" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">boundary &amp; metadata checks</text>
+
+  <!-- Connectors to Output -->
+  <line x1="708" y1="158" x2="774" y2="128" stroke="#43E6DC" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="708" y1="196" x2="774" y2="196" stroke="#43E6DC" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="708" y1="234" x2="774" y2="264" stroke="#43E6DC" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 3 Output classifications -->
+  <rect x="782" y="100" width="378" height="54" rx="10" fill="url(#cardBg)" stroke="rgba(72,213,151,0.45)" stroke-width="1.2"/>
+  <circle cx="806" cy="127" r="5" fill="#48D597"/>
+  <text x="822" y="123" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">In Both Sets · Verified</text>
+  <text x="822" y="141" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Returned by direct scan and Windows Search</text>
+
+  <rect x="782" y="169" width="378" height="54" rx="10" fill="url(#cardBg)" stroke="rgba(255,209,102,0.42)" stroke-width="1.2"/>
+  <circle cx="806" cy="196" r="5" fill="#FFD166"/>
+  <text x="822" y="192" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Only in Filesystem · Inferred / Unavailable</text>
+  <text x="822" y="210" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Not assumed to be index corruption</text>
+
+  <rect x="782" y="238" width="378" height="54" rx="10" fill="url(#cardBg)" stroke="rgba(167,139,250,0.45)" stroke-width="1.2"/>
+  <circle cx="806" cy="265" r="5" fill="#A78BFA"/>
+  <text x="822" y="261" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Only in Windows Search · Verified on Disk</text>
+  <text x="822" y="279" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Checks folder, file, deleted, denied, or out-of-scope</text>
+</svg>

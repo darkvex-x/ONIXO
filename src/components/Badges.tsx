@@ -20,7 +20,12 @@ export function VerificationBadge({ level }: { level: VerificationLevel }) {
       : level === "inferred"
         ? "Inferred"
         : "Unavailable";
-  return <span className={cls}>{label}</span>;
+  return (
+    <span className={cls}>
+      <span className="badge-dot" aria-hidden="true" />
+      {label}
+    </span>
+  );
 }
 
 export function AuditStatusBadge({ status }: { status: AuditStatus }) {
@@ -29,8 +34,13 @@ export function AuditStatusBadge({ status }: { status: AuditStatus }) {
       ? "badge badge-ok"
       : status === "completed_with_errors"
         ? "badge badge-warn"
-        : "badge";
-  return <span className={cls}>{auditStatusLabel(status)}</span>;
+        : "badge badge-blue";
+  return (
+    <span className={cls}>
+      <span className="badge-dot" aria-hidden="true" />
+      {auditStatusLabel(status)}
+    </span>
+  );
 }
 
 export function ServiceStateBadge({ state }: { state: ServiceState }) {
@@ -41,8 +51,13 @@ export function ServiceStateBadge({ state }: { state: ServiceState }) {
         ? "badge badge-err"
         : state === "unavailable"
           ? "badge badge-warn"
-          : "badge badge-info";
-  return <span className={cls}>{serviceStateLabel(state)}</span>;
+          : "badge badge-accent";
+  return (
+    <span className={cls}>
+      <span className="badge-dot" aria-hidden="true" />
+      {serviceStateLabel(state)}
+    </span>
+  );
 }
 
 export function CoverageBadge({ state }: { state: CoverageState }) {
@@ -63,8 +78,13 @@ export function SeverityBadge({ severity }: { severity: RecommendationSeverity }
       ? "badge badge-err"
       : severity === "medium"
         ? "badge badge-warn"
-        : "badge badge-info";
+        : "badge badge-accent";
   const label =
-    severity === "high" ? "High" : severity === "medium" ? "Medium" : "Info";
-  return <span className={cls}>{label}</span>;
+    severity === "high" ? "High Priority" : severity === "medium" ? "Attention" : "Advisory";
+  return (
+    <span className={cls}>
+      <span className="badge-dot" aria-hidden="true" />
+      {label}
+    </span>
+  );
 }

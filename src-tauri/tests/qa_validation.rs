@@ -153,7 +153,7 @@ fn qa_real_folder_audits_and_report_export() {
 
     let raw_json = fs::read_to_string(&report_path).expect("read exported JSON");
     let parsed: serde_json::Value = serde_json::from_str(&raw_json).expect("valid JSON");
-    assert_eq!(parsed["application"], "FindProof");
+    assert_eq!(parsed["application"], "KebaBase");
     assert_eq!(parsed["audit"]["total_folders_inspected"], 6);
     assert_eq!(parsed["audit"]["total_files_discovered"], 9);
     assert_eq!(parsed["windows_search"]["service"]["state"], "running");

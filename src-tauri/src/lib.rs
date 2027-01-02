@@ -19,5 +19,5 @@ pub fn run() {
             commands::export_audit_report,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running FindProof application");
+        .expect("error while running KebaBase application");
 }

@@ -15,7 +15,7 @@ pub fn build_report(
     let recommendations = generate_recommendations(audit.as_ref(), windows_search.as_ref());
 
     let mut limitations = vec![
-        "FindProof runs locally and does not upload file names, paths, or telemetry to external servers.".to_string(),
+        "KebaBase runs locally and does not upload file names, paths, or telemetry to external servers.".to_string(),
         "Directory audits are non-destructive and do not modify files, permissions, or Windows Search settings.".to_string(),
         "Matching an include rule in Windows Search configuration does not guarantee a folder or every file inside it is completely indexed.".to_string(),
         "Timestamps in this report (audit.completed_at, windows_search.checked_at, comparison.investigated_at) represent separate operations run at different moments and may reflect different filesystem or index states.".to_string(),
@@ -440,7 +440,7 @@ mod tests {
         // Verify valid JSON and zero leakage of username or encoded variant
         let json = serde_json::to_string(&report).unwrap();
         let parsed: serde_json::Value = serde_json::from_str(&json).unwrap();
-        assert_eq!(parsed["application"], "FindProof");
+        assert_eq!(parsed["application"], "KebaBase");
         assert!(!json.to_lowercase().contains("sample user"));
         assert!(!json.to_lowercase().contains("sample%20user"));
         assert!(json.contains("%USERPROFILE%"));

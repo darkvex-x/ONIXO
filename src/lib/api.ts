@@ -63,8 +63,8 @@ export async function pickFolders(multiple: boolean): Promise<string[]> {
 export async function pickReportSavePath(): Promise<string | null> {
   const stamp = new Date().toISOString().slice(0, 10);
   const path = await save({
-    title: "Export FindProof Diagnostic Report",
-    defaultPath: `findproof-report-${stamp}.json`,
+    title: "Export KebaBase Diagnostic Report",
+    defaultPath: `kebabase-report-${stamp}.json`,
     filters: [{ name: "JSON Report", extensions: ["json"] }],
   });
   return path ?? null;

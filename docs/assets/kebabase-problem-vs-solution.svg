@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Blind Search versus Evidence-Based Diagnosis with KEBABASE">
+  <rect width="1200" height="260" rx="16" fill="#070A12" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+
+  <!-- Left: Problem -->
+  <rect x="28" y="28" width="556" height="204" rx="12" fill="#131018" stroke="rgba(255,82,104,0.38)" stroke-width="1.2"/>
+  <text x="56" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#FF7B8B">WITHOUT DIAGNOSTICS</text>
+  <text x="56" y="94" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">“My file is missing — is Search broken?”</text>
+  <text x="56" y="130" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#B5A9B5">×  No visibility into WSearch service state</text>
+  <text x="56" y="158" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#B5A9B5">×  Hidden include / exclude &amp; wildcard scope rules</text>
+  <text x="56" y="186" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#B5A9B5">×  Silent permission errors and skipped junctions</text>
+  <text x="56" y="214" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#B5A9B5">×  Guesswork leads to unnecessary index rebuilds</text>
+
+  <!-- Right: Solution -->
+  <rect x="616" y="28" width="556" height="204" rx="12" fill="#0D1622" stroke="rgba(67,230,220,0.44)" stroke-width="1.2"/>
+  <text x="644" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#43E6DC">WITH KEBABASE</text>
+  <text x="644" y="94" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">See clearly. Verify confidently.</text>
+  <text x="644" y="130" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#C2D5E8">✓  Live Win32 SCM query &amp; CrawlScopeManager rules</text>
+  <text x="644" y="158" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#C2D5E8">✓  Direct disk vs SystemIndex diff with disk checks</text>
+  <text x="644" y="186" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#C2D5E8">✓  Every finding labeled Verified / Inferred / Unavailable</text>
+  <text x="644" y="214" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" fill="#C2D5E8">✓  100% read-only local diagnostics &amp; redacted JSON</text>
+</svg>

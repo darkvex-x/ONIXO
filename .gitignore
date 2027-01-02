@@ -15,7 +15,9 @@ src-tauri/target/
 .env.*
 !.env.example
 
-# Generated FindProof reports and local diagnostic exports
+# Generated KebaBase reports and local diagnostic exports
+kebabase-report-*.json
+*-kebabase-report.json
 findproof-report-*.json
 *-findproof-report.json
 diagnostic-report-*.json

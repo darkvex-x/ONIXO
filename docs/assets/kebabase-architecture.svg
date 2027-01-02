@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-label="KEBABASE technical architecture diagram">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141C2E"/>
+      <stop offset="100%" stop-color="#0C111D"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#43E6DC"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="370" rx="16" fill="#080B13" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+
+  <text x="40" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#A78BFA">TECHNICAL ARCHITECTURE</text>
+  <text x="40" y="68" font-family="Space Grotesk, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Local-First Tauri 2 + React 19 + Rust Diagnostic Stack</text>
+
+  <!-- Layer 1: UI -->
+  <rect x="40" y="102" width="240" height="224" rx="12" fill="url(#panel)" stroke="rgba(57,135,255,0.45)" stroke-width="1.2"/>
+  <text x="60" y="130" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#7AB3FF">LAYER 01 · FRONTEND</text>
+  <text x="60" y="156" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">React 19 + TypeScript</text>
+  <text x="60" y="184" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">· Dashboard</text>
+  <text x="60" y="206" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">· Folder Audit</text>
+  <text x="60" y="228" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">· Windows Search</text>
+  <text x="60" y="250" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">· Investigation</text>
+  <text x="60" y="272" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">· Recommendations</text>
+  <text x="60" y="294" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" fill="#9AA8BF">· Reports · CSP: self</text>
+
+  <line x1="280" y1="214" x2="328" y2="214" stroke="#43E6DC" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Layer 2: Tauri IPC -->
+  <rect x="336" y="138" width="180" height="152" rx="12" fill="url(#panel)" stroke="rgba(67,230,220,0.45)" stroke-width="1.2"/>
+  <text x="356" y="166" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#43E6DC">LAYER 02 · IPC</text>
+  <text x="356" y="192" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Tauri 2 Shell</text>
+  <text x="356" y="220" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Typed async commands</text>
+  <text x="356" y="240" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Progress event stream</text>
+  <text x="356" y="260" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Native dialog plugin</text>
+
+  <line x1="516" y1="214" x2="564" y2="214" stroke="#43E6DC" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Layer 3: Rust Engine -->
+  <rect x="572" y="102" width="268" height="224" rx="12" fill="url(#panel)" stroke="rgba(167,139,250,0.48)" stroke-width="1.2"/>
+  <text x="592" y="130" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#C4B5FD">LAYER 03 · RUST ENGINE</text>
+  <text x="592" y="156" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">KebaBase Core Diagnostics</text>
+  <text x="592" y="186" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#D5DFF2">audit.rs</text>
+  <text x="592" y="208" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#D5DFF2">windows_search.rs</text>
+  <text x="592" y="230" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#D5DFF2">comparison.rs</text>
+  <text x="592" y="252" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#D5DFF2">recommendations.rs</text>
+  <text x="592" y="274" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#D5DFF2">report.rs (redaction)</text>
+  <text x="592" y="302" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11" fill="#7D8BA6">In-memory state · read-only</text>
+
+  <line x1="840" y1="146" x2="888" y2="132" stroke="#43E6DC" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="840" y1="214" x2="888" y2="214" stroke="#43E6DC" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="840" y1="282" x2="888" y2="296" stroke="#43E6DC" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Layer 4: OS & Output -->
+  <rect x="896" y="102" width="264" height="64" rx="10" fill="url(#panel)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+  <text x="916" y="128" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Win32 SCM &amp; Registry</text>
+  <text x="916" y="148" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">WSearch state &amp; WorkingSetRules</text>
+
+  <rect x="896" y="182" width="264" height="64" rx="10" fill="url(#panel)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+  <text x="916" y="208" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Filesystem &amp; OLE DB</text>
+  <text x="916" y="228" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">std::fs + Search.CollatorDSO</text>
+
+  <rect x="896" y="262" width="264" height="64" rx="10" fill="url(#panel)" stroke="rgba(72,213,151,0.45)" stroke-width="1.2"/>
+  <text x="916" y="288" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Local JSON Export</text>
+  <text x="916" y="308" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" fill="#9AA8BF">Optional %USERPROFILE% redaction</text>
+</svg>

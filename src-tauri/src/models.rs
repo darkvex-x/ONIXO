@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-pub const APP_NAME: &str = "FindProof";
+pub const APP_NAME: &str = "KebaBase";
 pub const REPORT_SCHEMA_VERSION: &str = "1.0.0";
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

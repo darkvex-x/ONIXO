@@ -62,7 +62,7 @@ fn explain_only_in_windows_search(path: &str, roots: &[String]) -> (String, Veri
             VerificationLevel::Verified,
         ),
         Err(err) if err.kind() == std::io::ErrorKind::PermissionDenied => (
-            "Returned by Windows Search, but FindProof received permission denied when verifying it on disk."
+            "Returned by Windows Search, but KebaBase received permission denied when verifying it on disk."
                 .to_string(),
             VerificationLevel::Verified,
         ),
@@ -232,7 +232,7 @@ try {
   $conn.Open()
   $cmd = $conn.CreateCommand()
   $cmd.CommandTimeout = 10
-  $cmd.CommandText = $env:FINDPROOF_SQL
+  $cmd.CommandText = $env:KEBABASE_SQL
   $reader = $cmd.ExecuteReader()
   $items = New-Object System.Collections.Generic.List[string]
   while ($reader.Read()) {
@@ -252,7 +252,7 @@ try {
 
     let output = Command::new("powershell")
         .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", ps_script])
-        .env("FINDPROOF_SQL", &sql)
+        .env("KEBABASE_SQL", &sql)
         .creation_flags(CREATE_NO_WINDOW)
         .output();
 

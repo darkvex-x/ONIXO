@@ -1,8 +1,23 @@
 import { useEffect, useState } from "react";
-import { AlertCircle, FolderPlus, Info, Loader2, Search, Trash2 } from "lucide-react";
+import {
+  CheckCircle,
+  Database,
+  FolderPlus,
+  HardDrives,
+  Info,
+  MagnifyingGlass,
+  Scan,
+  SplitHorizontal,
+  Trash,
+  Warning,
+  WarningCircle,
+} from "@phosphor-icons/react";
 import type { SearchComparisonResult } from "../types/diagnostics";
 import { formatCount, formatDuration, formatTimestamp } from "../lib/format";
 import { VerificationBadge } from "../components/Badges";
+import { ComparisonSpectrum, StatTile } from "../components/Visuals";
+import { CopyPathButton } from "../components/Interactive";
+import { CountUp, DecryptedText, Magnet, ShinyText } from "../components/ReactBits";
 
 interface InvestigationPageProps {
   selectedFolders: string[];
@@ -28,8 +43,6 @@ export function InvestigationPage({
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<"only_fs" | "both" | "only_ws">("only_fs");
 
-  // Auto-select the first non-empty category when a new comparison completes
-  // so users never land on an empty tab while another category has results.
   useEffect(() => {
     if (!comparison) return;
     if (comparison.only_in_filesystem.length > 0) {
@@ -60,24 +73,37 @@ export function InvestigationPage({
 
   return (
     <div className="section-stack">
-      <div className="page-header" style={{ marginBottom: 6 }}>
+      <div className="page-header" style={{ marginBottom: 4 }}>
         <div>
-          <h1 className="page-title">Search Investigation</h1>
+          <div className="page-eyebrow">
+            <Scan size={13} weight="fill" />
+            <ShinyText tone="blue" speed={4}>
+              04 / DIFF
+            </ShinyText>
+          </div>
+          <h1 className="page-title">
+            <DecryptedText text="Search Investigation" animateOnHover />
+          </h1>
           <p className="page-subtitle">
-            Compare direct filesystem discovery against Windows Search (SystemIndex) for your selected folders. Differences are explained carefully without assuming index corruption.
+            Compare direct filesystem discovery against Windows Search (SystemIndex) for your selected folders. Differences are explained with verified disk state without assuming index corruption.
           </p>
         </div>
         <div className="header-actions">
-          <button className="btn" onClick={onAddFolders} disabled={loading}>
-            <FolderPlus size={14} />
-            Manage Folders ({selectedFolders.length})
+          <button
+            type="button"
+            className="btn"
+            onClick={onAddFolders}
+            disabled={loading}
+          >
+            <FolderPlus size={16} weight="duotone" />
+            Add Folders ({selectedFolders.length})
           </button>
         </div>
       </div>
 
       {error && (
         <div className="banner banner-err">
-          <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
+          <WarningCircle size={17} weight="fill" />
           <span>{error}</span>
         </div>
       )}
@@ -90,31 +116,44 @@ export function InvestigationPage({
           <div style={{ flex: 1, minWidth: 260 }}>
             <input
               className="input"
-              placeholder="Enter a file name fragment (e.g. report, invoice, .pdf)"
+              placeholder="Enter a file or folder name fragment (e.g. report, invoice, .pdf)"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               disabled={loading}
+              aria-label="Search query"
             />
           </div>
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={loading || !query.trim() || selectedFolders.length === 0}
-          >
-            {loading ? <Loader2 size={14} className="spin" /> : <Search size={14} />}
-            {loading ? "Comparing..." : "Compare Results"}
-          </button>
+          <Magnet strength={0.18}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={loading || !query.trim() || selectedFolders.length === 0}
+            >
+              <MagnifyingGlass
+                size={16}
+                weight="bold"
+                className={loading ? "spin" : ""}
+              />
+              {loading ? "Comparing…" : "Compare Results"}
+            </button>
+          </Magnet>
         </form>
+
         {selectedFolders.length === 0 ? (
-          <div style={{ marginTop: 10, fontSize: 12, color: "var(--warn)" }}>
+          <div style={{ marginTop: 12, fontSize: 12.5, color: "var(--yellow)" }}>
             Select at least one folder before running a comparison.
           </div>
         ) : (
-          <div style={{ marginTop: 12 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-              <span className="kpi-label" style={{ marginBottom: 0 }}>
-                Scoped Folders ({selectedFolders.length})
-              </span>
+          <div style={{ marginTop: 14 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: 8,
+              }}
+            >
+              <span className="kpi-label">Scoped Folders ({selectedFolders.length})</span>
               <button
                 type="button"
                 className="btn btn-ghost"
@@ -127,17 +166,22 @@ export function InvestigationPage({
             <div className="folder-chip-list">
               {selectedFolders.map((folder) => (
                 <div key={folder} className="folder-chip">
-                  <span className="mono">{folder}</span>
-                  <button
-                    type="button"
-                    className="btn btn-ghost"
-                    onClick={() => onRemoveFolder(folder)}
-                    disabled={loading}
-                    title={`Remove ${folder}`}
-                    aria-label={`Remove ${folder}`}
-                  >
-                    <Trash2 size={14} />
-                  </button>
+                  <span className="mono" style={{ color: "var(--text-primary)" }}>
+                    {folder}
+                  </span>
+                  <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <CopyPathButton value={folder} />
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={() => onRemoveFolder(folder)}
+                      disabled={loading}
+                      title={`Remove ${folder}`}
+                      aria-label={`Remove ${folder}`}
+                    >
+                      <Trash size={15} weight="duotone" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -147,72 +191,127 @@ export function InvestigationPage({
 
       {comparison && (
         <>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-            <span className="mono" style={{ color: "var(--text-muted)", fontSize: 11.5 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 8,
+              padding: "11px 15px",
+              borderRadius: "var(--radius-panel)",
+              background: "var(--bg-inset)",
+              border: "1px solid var(--border)",
+            }}
+          >
+            <span className="mono" style={{ color: "var(--chrome-silver)", fontSize: 11.5, fontWeight: 500 }}>
               Investigation ran: {formatTimestamp(comparison.investigated_at)}
             </span>
-            <span style={{ color: "var(--text-muted)", fontSize: 11.5 }}>
+            <span style={{ color: "var(--text-muted)", fontSize: 12 }}>
               Separate operation from Folder Audit — may reflect a newer or different state.
             </span>
           </div>
 
-          <div className="kpi-grid">
-            <div className="card card-tight">
-              <div className="kpi-label">Direct Filesystem Matches</div>
-              <div className="kpi-value">
-                {formatCount(comparison.filesystem_matches.length)}
-                {comparison.filesystem_truncated ? "+" : ""}
+          <div className="card">
+            <div className="card-header">
+              <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+                <SplitHorizontal size={18} weight="duotone" color="var(--violet)" />
+                <h2 className="card-title">
+                  Discrepancy Spectrum for &ldquo;{comparison.query}&rdquo;
+                </h2>
               </div>
-              <div className="kpi-note">Duration: {formatDuration(comparison.duration_ms)}</div>
+              <span className="mono" style={{ color: "var(--text-muted)", fontSize: 11.5 }}>
+                {formatDuration(comparison.duration_ms)}
+              </span>
             </div>
-            <div className="card card-tight">
-              <div className="kpi-label">Windows Search Matches</div>
-              <div className="kpi-value">
-                {comparison.windows_search_available
+            <ComparisonSpectrum
+              segments={[
+                {
+                  label: "Only in Filesystem",
+                  count: comparison.only_in_filesystem.length,
+                  color: "#FBBF24",
+                },
+                {
+                  label: "In Both Sets",
+                  count: comparison.in_both.length,
+                  color: "#34D399",
+                },
+                {
+                  label: "Only in Windows Search",
+                  count: comparison.only_in_windows_search.length,
+                  color: "#A5B4FC",
+                },
+              ]}
+            />
+          </div>
+
+          <div className="kpi-grid" style={{ marginBottom: 0 }}>
+            <StatTile
+              label="Direct Filesystem"
+              tone="blue"
+              icon={<HardDrives size={16} weight="duotone" />}
+              value={
+                <>
+                  {formatCount(comparison.filesystem_matches.length)}
+                  {comparison.filesystem_truncated ? "+" : ""}
+                </>
+              }
+              note={`Duration: ${formatDuration(comparison.duration_ms)}`}
+            />
+            <StatTile
+              label="Windows Search"
+              tone="yellow"
+              icon={<Database size={16} weight="duotone" />}
+              value={
+                comparison.windows_search_available
                   ? formatCount(comparison.windows_search_matches.length)
-                  : "Unavailable"}
-              </div>
-              <div className="kpi-note">{comparison.windows_search_status_note}</div>
-            </div>
-            <div className="card card-tight">
-              <div className="kpi-label">Only in Filesystem</div>
-              <div className="kpi-value" style={{ color: comparison.only_in_filesystem.length > 0 ? "var(--warn)" : "var(--ok)" }}>
-                {formatCount(comparison.only_in_filesystem.length)}
-              </div>
-              <div className="kpi-note">Candidates for further review</div>
-            </div>
-            <div className="card card-tight">
-              <div className="kpi-label">In Both Sets</div>
-              <div className="kpi-value" style={{ color: "var(--ok)" }}>
-                {formatCount(comparison.in_both.length)}
-              </div>
-              <div className="kpi-note">Confirmed overlap</div>
-            </div>
-            <div className="card card-tight">
-              <div className="kpi-label">Only in Windows Search</div>
-              <div className="kpi-value" style={{ color: comparison.only_in_windows_search.length > 0 ? "var(--info)" : "var(--ok)" }}>
-                {formatCount(comparison.only_in_windows_search.length)}
-              </div>
-              <div className="kpi-note">Verify disk state before concluding</div>
-            </div>
+                  : "Unavailable"
+              }
+              muted={!comparison.windows_search_available}
+              note={comparison.windows_search_status_note}
+            />
+            <StatTile
+              label="Only in Filesystem"
+              tone={comparison.only_in_filesystem.length > 0 ? "yellow" : "mint"}
+              icon={<Warning size={16} weight="duotone" />}
+              value={<CountUp value={comparison.only_in_filesystem.length} formatter={formatCount} />}
+              note="Candidates for further review"
+            />
+            <StatTile
+              label="In Both Sets"
+              tone="mint"
+              icon={<CheckCircle size={16} weight="duotone" />}
+              value={<CountUp value={comparison.in_both.length} formatter={formatCount} />}
+              note="Confirmed overlap"
+            />
+            <StatTile
+              label="Only in Windows Search"
+              tone={comparison.only_in_windows_search.length > 0 ? "violet" : "mint"}
+              icon={<Scan size={16} weight="duotone" />}
+              value={<CountUp value={comparison.only_in_windows_search.length} formatter={formatCount} />}
+              note="Disk state checked automatically"
+            />
           </div>
 
           <div className="card">
             <div className="card-header">
               <div className="tabs">
                 <button
+                  type="button"
                   className={`tab-btn ${tab === "only_fs" ? "active" : ""}`}
                   onClick={() => setTab("only_fs")}
                 >
                   Only in Filesystem ({comparison.only_in_filesystem.length})
                 </button>
                 <button
+                  type="button"
                   className={`tab-btn ${tab === "both" ? "active" : ""}`}
                   onClick={() => setTab("both")}
                 >
                   In Both ({comparison.in_both.length})
                 </button>
                 <button
+                  type="button"
                   className={`tab-btn ${tab === "only_ws" ? "active" : ""}`}
                   onClick={() => setTab("only_ws")}
                 >
@@ -232,7 +331,7 @@ export function InvestigationPage({
                       : "Only in Windows Search"}
                 </div>
                 <div className="empty-state-desc">
-                  Switch tabs to inspect other comparison results for "{comparison.query}".
+                  Switch tabs to inspect other comparison results for &ldquo;{comparison.query}&rdquo;.
                 </div>
               </div>
             ) : (
@@ -240,7 +339,7 @@ export function InvestigationPage({
                 <table>
                   <thead>
                     <tr>
-                      <th>File</th>
+                      <th>Item</th>
                       <th>Path</th>
                       <th>Explanation</th>
                       <th>Basis</th>
@@ -249,10 +348,28 @@ export function InvestigationPage({
                   <tbody>
                     {activeItems.map((item) => (
                       <tr key={item.path}>
-                        <td style={{ color: "var(--text-primary)", fontWeight: 500, whiteSpace: "nowrap" }}>
+                        <td
+                          style={{
+                            color: "var(--text-primary)",
+                            fontWeight: 600,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
                           {item.file_name}
                         </td>
-                        <td className="mono">{item.path}</td>
+                        <td className="mono">
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "flex-start",
+                              justifyContent: "space-between",
+                              gap: 8,
+                            }}
+                          >
+                            <span>{item.path}</span>
+                            <CopyPathButton value={item.path} />
+                          </div>
+                        </td>
                         <td>{item.likely_explanation}</td>
                         <td>
                           <VerificationBadge level={item.confidence} />
@@ -265,13 +382,13 @@ export function InvestigationPage({
             )}
           </div>
 
-          <div className="banner">
-            <Info size={16} style={{ flexShrink: 0, marginTop: 1, color: "var(--info)" }} />
+          <div className="banner banner-cyan">
+            <Info size={17} weight="duotone" />
             <div>
               <strong style={{ color: "var(--text-primary)" }}>Comparison limitations</strong>
               <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
                 {comparison.limitations.map((lim, i) => (
-                  <li key={i} style={{ marginBottom: 3 }}>
+                  <li key={i} style={{ marginBottom: 4 }}>
                     {lim}
                   </li>
                 ))}

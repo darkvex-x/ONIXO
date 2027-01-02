@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="KEBABASE three-pillar capability strip: Audit, Diagnose, Verify">
+  <defs>
+    <linearGradient id="cCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131A2B"/>
+      <stop offset="100%" stop-color="#0B101C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="220" rx="16" fill="#070A12" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+
+  <!-- Pillar 1: AUDIT -->
+  <g transform="translate(26, 26)">
+    <rect width="366" height="168" rx="12" fill="url(#cCard)" stroke="rgba(57,135,255,0.4)" stroke-width="1.2"/>
+    <rect x="0" y="0" width="366" height="3" rx="1.5" fill="#3987FF"/>
+    <text x="26" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7AB3FF">01 · AUDIT</text>
+    <text x="26" y="76" font-family="Space Grotesk, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Safe Folder Enumeration</text>
+    <text x="26" y="108" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">Inspect single or multiple folders with live</text>
+    <text x="26" y="128" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">progress, cancellation, reparse-point safety,</text>
+    <text x="26" y="148" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">and OS-coded permission error tracking.</text>
+  </g>
+
+  <!-- Pillar 2: DIAGNOSE -->
+  <g transform="translate(417, 26)">
+    <rect width="366" height="168" rx="12" fill="url(#cCard)" stroke="rgba(67,230,220,0.4)" stroke-width="1.2"/>
+    <rect x="0" y="0" width="366" height="3" rx="1.5" fill="#43E6DC"/>
+    <text x="26" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#43E6DC">02 · DIAGNOSE</text>
+    <text x="26" y="76" font-family="Space Grotesk, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Windows Search Telemetry</text>
+    <text x="26" y="108" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">Query live WSearch service state, startup</text>
+    <text x="26" y="128" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">type, and CrawlScopeManager rules — decoding</text>
+    <text x="26" y="148" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">Windows 11 volume GUIDs and wildcards.</text>
+  </g>
+
+  <!-- Pillar 3: VERIFY -->
+  <g transform="translate(808, 26)">
+    <rect width="366" height="168" rx="12" fill="url(#cCard)" stroke="rgba(167,139,250,0.42)" stroke-width="1.2"/>
+    <rect x="0" y="0" width="366" height="3" rx="1.5" fill="#A78BFA"/>
+    <text x="26" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6" fill="#C4B5FD">03 · VERIFY</text>
+    <text x="26" y="76" font-family="Space Grotesk, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Evidence-Based Reports</text>
+    <text x="26" y="108" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">Diff disk vs SystemIndex, label every claim</text>
+    <text x="26" y="128" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">Verified / Inferred / Unavailable, and export</text>
+    <text x="26" y="148" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" fill="#9AA8BF">JSON with optional %USERPROFILE% redaction.</text>
+  </g>
+</svg>
