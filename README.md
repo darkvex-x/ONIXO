@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/darkvex-x/ONIXO/releases"><strong>⬇ Download for Windows</strong></a>
+  <a href="https://github.com/darkvex-x/KebaBase/releases"><strong>⬇ Download for Windows</strong></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <a href="#why-download-kebabase">Why KebaBase</a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
@@ -103,12 +103,12 @@ Instead of blindly clicking **"Rebuild Index"** and waiting hours, KebaBase lets
 
 ### Option 1 — Download the Installer
 
-1. Open the [**GitHub Releases page**](https://github.com/darkvex-x/ONIXO/releases).
+1. Open the [**GitHub Releases page**](https://github.com/darkvex-x/KebaBase/releases).
 2. Download the Windows x64 setup executable.
 3. Run the installer and launch the app — **no Python, Node, or extra runtimes needed** (uses the built-in Windows WebView2 Runtime).
 4. Choose your folders, click **Run Folder Audit**, and see what Windows Search is actually doing.
 
-> **Latest release:** **`KebaBase v0.2.0`** (`KebaBase_0.2.0_x64-setup.exe`). The earlier [`v0.1.0`](https://github.com/darkvex-x/ONIXO/releases/tag/v0.1.0) release (`FindProof_0.1.0_x64-setup.exe`) is preserved for history under the project's original name.
+> **Latest release:** **`KebaBase v0.2.0`** (`KebaBase_0.2.0_x64-setup.exe`). The earlier [`v0.1.0`](https://github.com/darkvex-x/KebaBase/releases/tag/v0.1.0) release (`FindProof_0.1.0_x64-setup.exe`) is preserved for history under the project's original name.
 
 ### System Requirements
 
@@ -195,8 +195,8 @@ No fabricated mockups are committed as screenshots. Real PNG captures from the r
 Prerequisites: Windows 10 or Windows 11 (x64), [Node.js 20+](https://nodejs.org/), [Rust (`x86_64-pc-windows-msvc`)](https://rustup.rs/), and Microsoft Edge WebView2 Runtime.
 
 ```powershell
-git clone https://github.com/darkvex-x/ONIXO.git
-cd ONIXO
+git clone https://github.com/darkvex-x/KebaBase.git
+cd KebaBase
 
 # Install dependencies and verify the frontend
 npm install
@@ -256,12 +256,12 @@ Reusable brand assets and landing-page copy live in [`docs/assets/`](docs/assets
 
 ## License & Status
 
-**Status:** Active Windows-focused release (`0.2.0`) in [`darkvex-x/ONIXO`](https://github.com/darkvex-x/ONIXO). No `LICENSE` file has been added yet pending explicit selection.
+**Status:** Active Windows-focused release (`0.2.0`) in [`darkvex-x/KebaBase`](https://github.com/darkvex-x/KebaBase). No `LICENSE` file has been added yet pending explicit selection.
 
 ---
 
 <p align="center">
-  <a href="https://github.com/darkvex-x/ONIXO/releases"><strong>⬇ Download KebaBase for Windows</strong></a>
+  <a href="https://github.com/darkvex-x/KebaBase/releases"><strong>⬇ Download KebaBase for Windows</strong></a>
   &nbsp;&nbsp;•&nbsp;&nbsp;
   <strong>See clearly. Verify confidently.</strong>
 </p>
